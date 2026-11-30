@@ -1,5 +1,7 @@
 # Tiny SEA
 
+**Live site:** [finnmcsherry21.github.io/tinysea](https://finnmcsherry21.github.io/tinysea/)
+
 A small daylight diorama of **Seattle-Tacoma International Airport**. Real aircraft show up on the runways, the ramp, and the approaches. Pan around, search for a flight, and follow it.
 
 This is an independent project. It is not affiliated with the Port of Seattle, Sea-Tac, or [Tiny SFO](https://tinysfo.com/). The idea — a browser miniature of one airport, fed by public broadcasts — is inspired by that site. The drawing, interface, and code here are original.
