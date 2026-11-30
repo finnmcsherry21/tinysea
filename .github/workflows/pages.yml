@@ -1,12 +1,11 @@
 name: Publish GitHub Pages
 
-# Pages for this repo only accepts a deployment from main. A push of this
-# file to main (including merging the pull request) publishes the site.
+# The github-pages environment only allows deployments from main.
+# Merging this file to main is what publishes the site.
 on:
   push:
     branches:
       - main
-      - cursor/tiny-sea-baseline-e4d8
   workflow_dispatch:
 
 permissions:
