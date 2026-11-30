@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tiny SEA — Sea-Tac in miniature</title>
+    <script>
+      // Relative assets must resolve under /tinysea/ on GitHub Pages and under / locally.
+      (function () {
+        var path = location.pathname;
+        if (!path.endsWith("/")) path = path.slice(0, path.lastIndexOf("/") + 1);
+        var base = document.createElement("base");
+        base.href = path || "/";
+        document.head.appendChild(base);
+      })();
+    </script>
+    <meta
+      name="description"
+      content="A daylight diorama of Seattle-Tacoma International Airport with live aircraft, drawn from public broadcasts."
+    />
+    <meta name="theme-color" content="#234237" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <aside class="panel" aria-label="Sea-Tac flights">
+      <div class="brand">
+        <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="12" fill="#234237" />
+          <path d="M6 30h30" stroke="#9bb8c4" stroke-width="2" />
+          <path d="M8 30 16 16l6 8 5-12 8 18" fill="none" stroke="#f4efe4" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M27 12l6 2-5 1.2z" fill="#c4622d" />
+        </svg>
+        <div>
+          <h1>Tiny SEA</h1>
+          <p>A daylight diorama of Sea-Tac</p>
+        </div>
+      </div>
+      <div class="switch" role="group" aria-label="Traffic source">
+        <button id="mode-live" type="button" aria-pressed="true">Live</button>
+        <button id="mode-demo" type="button" aria-pressed="false">Demo</button>
+      </div>
+      <input id="search" type="search" placeholder="Flight, tail, or type" aria-label="Search flights" autocomplete="off" spellcheck="false" />
+      <div class="stats">
+        <div><b id="stat-ground">–</b><span>on the ground</span></div>
+        <div><b id="stat-air">–</b><span>airborne</span></div>
+        <div><b id="stat-clock">–</b><span>Seattle</span></div>
+      </div>
+      <p id="status" role="status">Listening for aircraft…</p>
+      <div class="list-wrap">
+        <div id="flights" role="list"></div>
+        <p id="empty" hidden></p>
+      </div>
+      <p id="hint">Select a plane on the field or in the list. Drag to pan, scroll to zoom, press / to search.</p>
+      <section id="detail" hidden>
+        <div class="detail-head">
+          <button id="detail-close" type="button" aria-label="Close aircraft">←</button>
+          <h2 id="detail-title">Aircraft</h2>
+          <button id="follow" type="button" aria-pressed="false">Follow</button>
+        </div>
+        <p id="detail-sub"></p>
+        <dl id="detail-facts"></dl>
+        <p id="detail-source"></p>
+      </section>
+      <p class="fine">Not for navigation. Broadcasts can be late, missing, or wrong. Field drawing © OpenStreetMap · Aircraft adsb.fi</p>
+    </aside>
+    <div class="tools">
+      <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button id="home" type="button" aria-label="Reset view">⌂</button>
+    </div>
+    <p class="credit">
+      Field drawing © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+      · Aircraft <a href="https://adsb.fi/">adsb.fi</a>
+    </p>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
