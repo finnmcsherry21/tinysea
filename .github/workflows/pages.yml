@@ -1,0 +1,43 @@
+name: Publish GitHub Pages
+
+# Pages for this repo only accepts a deployment from main. A push of this
+# file to main (including merging the pull request) publishes the site.
+on:
+  push:
+    branches:
+      - main
+      - cursor/tiny-sea-baseline-e4d8
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble static site
+        run: |
+          mkdir -p _site
+          cp -a index.html favicon.svg .nojekyll css js data _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

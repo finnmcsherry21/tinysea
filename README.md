@@ -35,24 +35,22 @@ npm test                # optional geometry and traffic checks (needs Node)
 
 `serve.py` exists because adsb.fi does not send CORS headers, so a page on another origin cannot read the feed itself. There is no paid key. Regenerate the field drawing with `python3 scripts/build_field.py` if you want a fresh copy of the map geometry.
 
+## Public site
+
+https://finnmcsherry21.github.io/tinysea/
+
+GitHub Pages is already enabled for this repository, and it only accepts a deployment from `main`. Merging the pull request runs `.github/workflows/pages.yml` and publishes that address. Until that merge, the address is GitHub's "Site not found" page.
+
+The public site has no aircraft proxy, so it shows the demo reel. Live positions stay on `python3 serve.py`, or on a Pages URL opened with `?feed=` pointing at your own proxy.
+
 ## Deploy
-
-### GitHub Pages (demo reel)
-
-The site is static HTML, CSS, and JS. Pages can host it as-is:
-
-1. Push this repo.
-2. In the repo settings, open **Pages** and deploy from the `main` branch, folder `/` (root).
-3. Open the Pages URL.
-
-On Pages there is no `/api/aircraft` proxy, so the page shows the demo reel and says so. A `.nojekyll` file is included so GitHub does not ignore project files.
 
 ### Live positions on a static host
 
 Deploy [`deploy/cloudflare-worker.js`](deploy/cloudflare-worker.js) as a Cloudflare Worker. It forwards one fixed Sea-Tac query and adds CORS. Then open:
 
 ```text
-https://YOUR-PAGES-DOMAIN/?feed=https://YOUR-WORKER.workers.dev/api/aircraft
+https://finnmcsherry21.github.io/tinysea/?feed=https://YOUR-WORKER.workers.dev/api/aircraft
 ```
 
 Keep the worker to a few requests a minute. adsb.fi's public endpoints are limited to about one request per second and are for personal, non-commercial use.
@@ -87,6 +85,7 @@ css/site.css        diorama UI
 js/                 map, traffic, demo reel
 data/field.json     baked airport geometry
 serve.py            local static server and aircraft proxy
+.github/workflows/pages.yml
 scripts/build_field.py
 deploy/cloudflare-worker.js
 ```
